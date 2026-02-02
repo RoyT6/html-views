@@ -1,0 +1,769 @@
+<script>
+ // Simulate real-time updates with pulse effect
+        setInterval(() => {
+            const numbers = document.querySelectorAll('.viewership-number');
+            numbers.forEach(num => {
+                const current = parseFloat(num.textContent);
+                const variation = (Math.random() - 0.5) * 0.2;
+                const newVal = (current + variation).toFixed(1);
+                if (num.textContent.includes('M')) {
+                    num.style.transform = 'scale(1.02)';
+                    setTimeout(() => num.style.transform = 'scale(1)', 200);
+                    num.innerHTML = `${newVal}M <span class="viewership-label">${num.querySelector('.viewership-label').textContent}</span>`;
+                }
+            });
+        }, 3000);
+        
+        // Pulse threatening metrics with glow
+        setInterval(() => {
+            document.querySelectorAll('.threat').forEach(card => {
+                card.style.borderColor = `rgba(255,0,0,${Math.random() * 0.5 + 0.3})`;
+                card.style.boxShadow = `0 0 ${Math.random() * 20 + 10}px rgba(255,0,0,0.3)`;
+            });
+        }, 2000);
+        
+        // Live dot animation
+        setInterval(() => {
+            document.querySelectorAll('.live-dot').forEach(dot => {
+                dot.style.transform = `scale(${1 + Math.random() * 0.3})`;
+            });
+        }, 1000);
+</script>
+.logo-section {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .alert-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ff6600;
+            margin-bottom: 8px;
+            text-shadow: 0 0 15px rgba(255,100,0,0.5);
+        }
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+  <meta content="yes" name="apple-mobile-web-app-capable"/>
+  <meta content="black" name="apple-mobile-web-app-status-bar-style"/>
+  <title>
+   ViewStream Intelligence - Competitive Intel
+  </title>
+  <style>
+   * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: linear-gradient(180deg, rgba(255,0,0,0.15) 0%, rgba(0,0,0,0.9) 100%);
+            padding: 25px 20px 20px;
+            position: relative;
+            border-bottom: 1px solid rgba(255,0,0,0.3);
+        }
+        
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            min-height: 45px;
+        }
+        
+        .logo {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ccc;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(255,255,255,0.3);
+        }
+        
+        .classified {
+            background: #ff0000;
+            color: white;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 4px;
+            animation: blink 3s infinite;
+            box-shadow: 0 0 20px rgba(255,0,0,0.6);
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .main-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            margin-top: 10px;
+            background: linear-gradient(90deg, #ff0000, #ff6600);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255,0,0,0.5);
+        }
+        
+        .subtitle {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+        
+        .alert-box {
+            background: linear-gradient(135deg, rgba(255,0,0,0.2), rgba(255,0,0,0.05));
+            border-left: 4px solid #ff0000;
+            margin: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .alert-box::before {
+            content: '⚠️';
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            font-size: 24px;
+            opacity: 0.3;
+        }
+        
+        .alert-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #ff6600;
+            margin-bottom: 8px;
+        }
+        
+        .alert-text {
+            font-size: 16px;
+            line-height: 1.4;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+        
+        .threat-level {
+            display: inline-block;
+            background: #ff0000;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+        
+        .data-section {
+            margin: 20px;
+        }
+        
+        .section-header {
+            font-size: 12px;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+        
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            background: #00ff00;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+        
+        .competitor-card {
+            background: linear-gradient(135deg, rgba(30,30,30,0.9), rgba(20,20,20,0.9));
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .competitor-card.threat {
+            border-color: rgba(255,0,0,0.5);
+            background: linear-gradient(135deg, rgba(60,0,0,0.3), rgba(30,0,0,0.3));
+        }
+        
+        .competitor-card.opportunity {
+            border-color: rgba(0,255,0,0.5);
+            background: linear-gradient(135deg, rgba(0,60,0,0.3), rgba(0,30,0,0.3));
+        }
+        
+        .comp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .comp-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+        
+        .comp-platform {
+            font-size: 10px;
+            background: rgba(255,255,255,0.1);
+            padding: 3px 8px;
+            border-radius: 12px;
+            text-transform: uppercase;
+        }
+        
+        .viewership-number {
+            font-size: 32px;
+            font-weight: 800;
+            margin: 10px 0;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+        
+        .viewership-label {
+            font-size: 12px;
+            color: #999;
+            font-weight: 400;
+        }
+        
+        .change-indicator {
+            font-size: 14px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        
+        .change-indicator.up {
+            background: rgba(255,0,0,0.2);
+            color: #ff6666;
+        }
+        
+        .change-indicator.down {
+            background: rgba(0,255,0,0.2);
+            color: #00ff00;
+        }
+        
+        .insight-box {
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 12px;
+            line-height: 1.5;
+            color: #ffffff;
+            opacity: 0.9;
+        }
+        
+        .insight-label {
+            font-size: 10px;
+            color: #ff6600;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .demographic-pills {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .demo-pill {
+            font-size: 11px;
+            background: rgba(255,255,255,0.1);
+            padding: 4px 10px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .demo-pill.hot {
+            background: rgba(255,100,0,0.3);
+            border: 1px solid rgba(255,100,0,0.5);
+        }
+        
+        .chart-container {
+            margin: 20px;
+            background: rgba(30,30,30,0.5);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .chart-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #ff6600;
+            text-shadow: 0 0 15px rgba(255,100,0,0.5);
+        }
+        
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            height: 120px;
+            margin-bottom: 10px;
+        }
+        
+        .bar {
+            flex: 1;
+            margin: 0 2px;
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .bar:hover {
+            opacity: 0.8;
+        }
+        
+        .bar-label {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+            text-shadow: 0 0 8px currentColor;
+        }
+        
+        .bar-value {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+        
+        .critical-insight {
+            background: linear-gradient(135deg, rgba(255,0,0,0.3), rgba(0,0,0,0.3));
+            border: 2px solid rgba(255,0,0,0.5);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .critical-insight::before {
+            content: 'CRITICAL INTEL';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 10px;
+            color: #ff0000;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .critical-title {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(255,255,255,0.4);
+        }
+        
+        .critical-content {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #ffffff;
+            opacity: 0.95;
+        }
+        
+        .bottom-cta {
+            background: linear-gradient(135deg, #ff0000, #ff6600);
+            margin: 30px 20px;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .cta-text {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        
+        .cta-subtext {
+            font-size: 12px;
+            opacity: 0.95;
+            text-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+        
+        .accuracy-badge {
+            position: absolute;
+            top: 25px;
+            right: 20px;
+            background: rgba(0,255,0,0.1);
+            border: 1px solid rgba(0,255,0,0.3);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #00ff00;
+            font-weight: 700;
+            text-shadow: 0 0 15px rgba(0,255,0,0.7);
+        }
+  </style>
+ </head>
+ <body>
+  <div class="header">
+   <div class="accuracy-badge">
+    97.3% ACCURACY
+   </div>
+   <div class="top-bar">
+    <div class="logo-section">
+     <img alt="FOX Entertainment" src="FOX_Entertainment_Logo_dark_bg-197x120.png" style="height:55px;filter:drop-shadow(0 0 25px rgba(255,255,255,0.6));"/>
+     <div style="display:flex;flex-direction:column;align-items:flex-start;margin:0 20px;">
+      <div style="font-size:18px;color:#fff;letter-spacing:1px;text-transform:uppercase;font-weight:700;
+                    text-shadow:0 0 15px rgba(255,255,255,0.4);">
+       VIEWS INTELLIGENCE
+      </div>
+      <div style="font-size:11px;color:#999;margin-top:3px;letter-spacing:2px;">
+       DELIVERED BY
+      </div>
+     </div>
+     <img alt="Framecore" src="Framecore_White 1.png" style="height:45px;filter:drop-shadow(0 0 25px rgba(255,100,0,0.7));"/>
+    </div>
+    <div class="classified">
+     CONFIDENTIAL
+    </div>
+   </div>
+   <div class="main-title">
+    COMPETITIVE INTEL
+   </div>
+   <div class="subtitle">
+    DATA YOUR COMPETITORS DON’T WANT YOU TO SEE
+   </div>
+  </div>
+  -weight='900' fill='white'%3EFOX%3C/text%3E%3C/svg%3E" style="height: 45px; margin-right: 20px; filter: drop-shadow(0 0 20px rgba(255,255,255,0.5));"&gt;
+  <div style="display: flex; flex-direction: column; align-items: flex-start;">
+   <div style="font-size: 16px; color: #fff; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; text-shadow: 0 0 15px rgba(255,255,255,0.4);">
+    Views Intelligence
+   </div>
+   <div style="font-size: 11px; color: #999; margin-top: 3px; letter-spacing: 2px;">
+    DELIVERED BY
+   </div>
+  </div>
+  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 50'%3E%3Ctext x='0' y='35' font-family='Arial Black' font-size='24' font-weight='900' fill='%23ff6600'%3EFRAMECORE%3C/text%3E%3C/svg%3E" style="height: 35px; margin-left: 12px; filter: drop-shadow(0 0 25px rgba(255,100,0,0.7));"/>
+  <div class="classified">
+   CONFIDENTIAL
+  </div>
+  <div class="main-title">
+   COMPETITIVE INTEL
+  </div>
+  <div class="subtitle">
+   Data Your Competitors Don't Want You To See
+  </div>
+  <div class="alert-box">
+   <div class="alert-title">
+    IMMEDIATE THREAT DETECTED
+   </div>
+   <div class="alert-text">
+    Netflix's "Squid Game: The Challenge" pulling
+    <strong style="color: #E50914; text-shadow: 0 0 20px rgba(229,9,20,0.8);">
+     89M hours
+    </strong>
+    in competition timeslot. 
+            Fox's "Special Forces" losing
+    <strong style="color: #ff0000;">
+     34% audience share
+    </strong>
+    .
+   </div>
+   <div class="threat-level">
+    THREAT LEVEL: CRITICAL
+   </div>
+  </div>
+  <div class="data-section">
+   <div class="section-header">
+    <div class="live-dot">
+    </div>
+    REAL-TIME COMPETITOR VIEWERSHIP
+   </div>
+   <div class="competitor-card threat">
+    <div class="comp-header">
+     <div class="comp-name">
+      The Floor
+     </div>
+     <div class="comp-platform" style="background: linear-gradient(135deg, #0066cc, #004499); color: white;">
+      NBC
+     </div>
+    </div>
+    <div class="viewership-number">
+     12.4M
+     <span class="viewership-label">
+      actual viewers
+     </span>
+     <span class="change-indicator up">
+      ↑ 47%
+     </span>
+    </div>
+    <div class="insight-box">
+     <div class="insight-label">
+      STEALING YOUR AUDIENCE
+     </div>
+     68% of lost Fox viewers Wednesday 9pm are watching NBC's "The Floor" instead of "The Masked Singer"
+    </div>
+    <div class="demographic-pills">
+     <div class="demo-pill hot">
+      🔥 A18-49: 3.2
+     </div>
+     <div class="demo-pill">
+      Share: 24%
+     </div>
+     <div class="demo-pill hot">
+      🔥 +2.1M from Fox
+     </div>
+    </div>
+   </div>
+   <div class="competitor-card threat">
+    <div class="comp-header">
+     <div class="comp-name">
+      Tracker
+     </div>
+     <div class="comp-platform" style="background: linear-gradient(135deg, #0066ff, #0044cc); color: white;">
+      CBS/Paramount+
+     </div>
+    </div>
+    <div class="viewership-number">
+     15.8M
+     <span class="viewership-label">
+      cross-platform
+     </span>
+     <span class="change-indicator up">
+      ↑ 72%
+     </span>
+    </div>
+    <div class="insight-box">
+     <div class="insight-label">
+      SUNDAY DOMINANCE
+     </div>
+     CBS found the formula: procedural + streaming same-day = capturing Fox's 9-1-1 audience
+    </div>
+   </div>
+   <div class="competitor-card opportunity">
+    <div class="comp-header">
+     <div class="comp-name">
+      Chicago Fire
+     </div>
+     <div class="comp-platform" style="background: linear-gradient(135deg, #ffc700, #ffaa00); color: black;">
+      NBC/Peacock
+     </div>
+    </div>
+    <div class="viewership-number">
+     6.8M
+     <span class="viewership-label">
+      declining
+     </span>
+     <span class="change-indicator down">
+      ↓ 23%
+     </span>
+    </div>
+    <div class="insight-box">
+     <div class="insight-label">
+      VULNERABILITY WINDOW
+     </div>
+     Wednesday 9pm slot weakening. Move "Rescue: Hi-Surf" here for 3.2M pickup opportunity
+    </div>
+   </div>
+  </div>
+  <div class="chart-container">
+   <div class="chart-title">
+    AVOD BATTLE: ACTUAL HOURS VIEWED (BILLIONS)
+   </div>
+   <div class="bar-chart">
+    <div class="bar" style="height: 95%; background: linear-gradient(180deg, #ff6600, #ff4400)">
+     <div class="bar-value">
+      14.2B
+     </div>
+     <div class="bar-label" style="color: #ff6600; font-weight: 700;">
+      Tubi
+     </div>
+    </div>
+    <div class="bar" style="height: 100%; background: linear-gradient(180deg, #662d91, #512373)">
+     <div class="bar-value">
+      15.1B
+     </div>
+     <div class="bar-label" style="color: #662d91; font-weight: 700;">
+      Roku
+     </div>
+    </div>
+    <div class="bar" style="height: 72%; background: linear-gradient(180deg, #00d4ff, #0099cc)">
+     <div class="bar-value">
+      10.8B
+     </div>
+     <div class="bar-label" style="color: #00d4ff; font-weight: 700;">
+      Pluto
+     </div>
+    </div>
+    <div class="bar" style="height: 61%; background: linear-gradient(180deg, #ff9900, #ff7700)">
+     <div class="bar-value">
+      9.2B
+     </div>
+     <div class="bar-label" style="color: #ff9900; font-weight: 700;">
+      Freevee
+     </div>
+    </div>
+    <div class="bar" style="height: 45%; background: linear-gradient(180deg, #ffc700, #ffaa00)">
+     <div class="bar-value">
+      6.7B
+     </div>
+     <div class="bar-label" style="color: #ffc700; font-weight: 700;">
+      Peacock
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="critical-insight">
+   <div class="critical-title">
+    Disney+ Entering AVOD
+   </div>
+   <div class="critical-content">
+    CONFIRMED: Disney+ launching free tier Q2 2025 with 45M projected users. 
+            They're targeting Tubi's content strategy but with premium Disney/Marvel/Star Wars library.
+    <br/>
+    <br/>
+    <strong>
+     Impact on Fox:
+    </strong>
+    28-35% Tubi user overlap predicted. $340M revenue risk.
+   </div>
+  </div>
+  <div class="data-section">
+   <div class="section-header">
+    <div class="live-dot">
+    </div>
+    STREAMING PLATFORM ACTUALS
+   </div>
+   <div class="competitor-card">
+    <div class="comp-header">
+     <div class="comp-name">
+      Yellowstone
+     </div>
+     <div class="comp-platform" style="background: linear-gradient(135deg, #0066ff, #0044cc); color: white;">
+      Paramount+
+     </div>
+    </div>
+    <div class="viewership-number">
+     142M
+     <span class="viewership-label">
+      hours Q4 2024
+     </span>
+    </div>
+    <div class="insight-box">
+     <div class="insight-label">
+      MARKET INTELLIGENCE
+     </div>
+     Paramount spending $42M on marketing. 73% overlap with 9-1-1 audience demographic.
+    </div>
+   </div>
+   <div class="competitor-card">
+    <div class="comp-header">
+     <div class="comp-name">
+      The Rookie
+     </div>
+     <div class="comp-platform" style="background: linear-gradient(135deg, #1ce783, #00b85c); color: black;">
+      ABC/Hulu
+     </div>
+    </div>
+    <div class="viewership-number">
+     8.9M
+     <span class="viewership-label">
+      L+7 average
+     </span>
+    </div>
+    <div class="insight-box">
+     <div class="insight-label">
+      PLAYBOOK REVEALED
+     </div>
+     ABC's strategy: Procedural on broadcast → Next day Hulu → 94% completion rate
+    </div>
+   </div>
+  </div>
+  <div class="critical-insight">
+   <div class="critical-title">
+    Amazon's Secret Weapon
+   </div>
+   <div class="critical-content">
+    Freevee merging into Prime Video March 2025. Free tier with ads launching simultaneously.
+    <br/>
+    <br/>
+    Budget: $8.5B content spend, 40% allocated to AVOD originals.
+    <br/>
+    <br/>
+    <strong>
+     They're coming for Tubi's throne.
+    </strong>
+   </div>
+  </div>
+  <div class="bottom-cta">
+   <div class="cta-text">
+    Full Competitive Intelligence Available
+   </div>
+   <div class="cta-subtext">
+    250+ competitors tracked • Minute-by-minute data • Demographic breakdowns • $4.2M annual value
+   </div>
+  </div>
+  <script>
+   // Simulate real-time updates
+        setInterval(() => {
+            const numbers = document.querySelectorAll('.viewership-number');
+            numbers.forEach(num => {
+                const current = parseFloat(num.textContent);
+                const variation = (Math.random() - 0.5) * 0.2;
+                const newVal = (current + variation).toFixed(1);
+                if (num.textContent.includes('M')) {
+                    num.innerHTML = `${newVal}M <span class="viewership-label">${num.querySelector('.viewership-label').textContent}</span>`;
+                }
+            });
+        }, 3000);
+        
+        // Pulse threatening metrics
+        setInterval(() => {
+            document.querySelectorAll('.threat').forEach(card => {
+                card.style.borderColor = `rgba(255,0,0,${Math.random() * 0.5 + 0.3})`;
+            });
+        }, 2000);
+  </script>
+ </body>
+</html>
